@@ -14,7 +14,6 @@
  */
 
 
-
 namespace Mirasvit\Core\Service;
 
 use Magento\Framework\Module\Dir\Reader as DirReader;
@@ -42,16 +41,20 @@ class PackageService
         FullModuleList $fullModuleList,
         DirReader      $dirReader,
         FeedService    $feedService
-    ) {
+    )
+    {
         $this->packageFactory = $packageFactory;
         $this->fullModuleList = $fullModuleList;
-        $this->dirReader      = $dirReader;
-        $this->feedService    = $feedService;
+        $this->dirReader = $dirReader;
+        $this->feedService = $feedService;
     }
 
     /** @return Package[] */
     public function getPackageList()
     {
+        // NCHANGES: disabled
+        return [];
+
         $packageList = [];
 
         foreach ($this->fullModuleList->getAll() as $moduleData) {
@@ -60,7 +63,7 @@ class PackageService
             }
 
             $packageInformation = $this->getPackageInformation($moduleData['name']);
-            $versionTxt         = $this->getVersionTxt($moduleData['name']);
+            $versionTxt = $this->getVersionTxt($moduleData['name']);
 
             if (!$packageInformation) {
                 continue;
@@ -110,12 +113,12 @@ class PackageService
                 }
 
                 $externalData = array_merge([
-                    'package'       => '',
-                    'version'       => '',
-                    'sku'           => '',
-                    'title'         => '',
-                    'url'           => '',
-                    'docs_url'      => '',
+                    'package' => '',
+                    'version' => '',
+                    'sku' => '',
+                    'title' => '',
+                    'url' => '',
+                    'docs_url' => '',
                     'changelog_url' => '',
                 ], $externalData);
 
@@ -167,7 +170,7 @@ class PackageService
             $data = SerializeService::decode(file_get_contents($dir . '/version.json'));
 
             return [
-                'name'    => $data['package_name'] ?? '',
+                'name' => $data['package_name'] ?? '',
                 'version' => $data['version'] ?? '',
             ];
         }
@@ -176,7 +179,7 @@ class PackageService
             $data = SerializeService::decode(file_get_contents($dir . '/composer.json'));
 
             return [
-                'name'    => $data['name'] ?? '',
+                'name' => $data['name'] ?? '',
                 'version' => $data['version'] ?? '',
             ];
         }
@@ -185,7 +188,7 @@ class PackageService
             $data = SerializeService::decode(file_get_contents($dir . '/../../composer.json'));
 
             return [
-                'name'    => $data['name'] ?? '',
+                'name' => $data['name'] ?? '',
                 'version' => $data['version'] ?? '',
             ];
         }

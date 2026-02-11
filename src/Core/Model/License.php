@@ -164,6 +164,9 @@ class License
      */
     public function getStatus($className = '')
     {
+        // NCHANGES - disabled
+        return true;
+
         if ($this->load($className) === true) {
             return true;
         }

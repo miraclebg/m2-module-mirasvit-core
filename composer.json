@@ -2,7 +2,7 @@
     "name": "mirasvit/module-core",
     "description": "Mirasvit Core",
     "require": {
-        "php": "^7.4|>=8",
+        "php": ">=8.3",
         "magento/framework": "102.0.*|103.0.*"
     },
     "conflict": {

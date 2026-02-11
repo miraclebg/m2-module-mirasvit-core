@@ -14,7 +14,6 @@
  */
 
 
-
 namespace Mirasvit\Core\Plugin\Backend;
 
 use Magento\Config\Model\Config\ScopeDefiner;
@@ -33,21 +32,25 @@ class AddSuggesterBlockPlugin
     private $suggesterService;
 
     public function __construct(
-        ScopeDefiner $scopeDefiner,
+        ScopeDefiner     $scopeDefiner,
         SuggesterService $suggesterService
-    ) {
-        $this->scopeDefiner     = $scopeDefiner;
+    )
+    {
+        $this->scopeDefiner = $scopeDefiner;
         $this->suggesterService = $suggesterService;
     }
 
     /**
-     * @param Structure                                              $subject
+     * @param Structure $subject
      * @param \Magento\Config\Model\Config\Structure\Element\Section $result
      *
      * @return Structure\Element\Section
      */
     public function afterGetElementByPathParts(Structure $subject, $result)
     {
+        // NCHANGES: disabled
+        //reutrn null;
+
         if (CompatibilityService::isMarketplace()) {
             return $result;
         }
@@ -59,7 +62,7 @@ class AddSuggesterBlockPlugin
             return $result;
         }
 
-        list($moduleName) = explode('::', $sectionData['resource']);
+        [$moduleName] = explode('::', $sectionData['resource']);
 
         if (!$moduleName) {
             return $result;
@@ -72,24 +75,24 @@ class AddSuggesterBlockPlugin
         }
 
         $sectionData['children']['suggester'] = [
-            'id'            => 'suggester',
-            'type'          => 'text',
-            'sortOrder'     => '100000',
+            'id' => 'suggester',
+            'type' => 'text',
+            'sortOrder' => '100000',
             'showInDefault' => '1',
             'showInWebsite' => '0',
-            'showInStore'   => '0',
-            'label'         => $suggestion['label'],
-            'children'      => [
+            'showInStore' => '0',
+            'label' => $suggestion['label'],
+            'children' => [
                 'label' => [
-                    'id'             => 'label',
-                    'label'          => 'Status',
-                    'type'           => 'label',
+                    'id' => 'label',
+                    'label' => 'Status',
+                    'type' => 'label',
                     'frontend_model' => SuggesterField::class,
-                    'showInDefault'  => '1',
-                    'showInWebsite'  => '0',
-                    'showInStore'    => '0',
-                    'comment'        => $suggestion['text'],
-                    '_elementType'   => 'field',
+                    'showInDefault' => '1',
+                    'showInWebsite' => '0',
+                    'showInStore' => '0',
+                    'comment' => $suggestion['text'],
+                    '_elementType' => 'field',
                 ],
             ],
         ];

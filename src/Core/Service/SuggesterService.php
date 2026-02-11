@@ -48,6 +48,9 @@ class SuggesterService
      */
     public function getSuggestion($moduleName)
     {
+        // NCHANGES: disabled
+        return null;
+
         $suggestions = $this->feedService->load(self::SUGGESTER_URL);
         if (!$suggestions || !is_array($suggestions)) {
             $suggestions = $this->feedService->loadLocal('suggester.json');
