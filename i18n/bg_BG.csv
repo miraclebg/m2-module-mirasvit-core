@@ -1,40 +1,40 @@
-"A total of %1 record(s) have been deleted.","A total of %1 record(s) have been deleted."
-"Additional CSS Styles","Additional CSS Styles"
-"All tests have been passed","All tests have been passed"
-"Are you sure you want to delete selected items?","Are you sure you want to delete selected items?"
-"Can't remove folder %s","Can't remove folder %s"
-"Check changes","Check changes"
-Code,Code
-Created,Created
-Cron,Cron
-"Cron Jobs","Cron Jobs"
-"Cron for Magento is not running. To setup a cron job, follow the link %1","Cron for Magento is not running. To setup a cron job, follow the link %1"
-"Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them.","Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them."
-"Cron setup","Cron setup"
-Delete,Delete
-"Delete items","Delete items"
-Developer,Developer
-"Disallowed file type.","Disallowed file type."
-"Enable Mirasvit Menu","Enable Mirasvit Menu"
-Error,Error
-Executed,Executed
-Finished,Finished
-"How to fix","How to fix"
-ID,ID
-"Installed Extensions","Installed Extensions"
-"Last job","Last job"
-Messages,Messages
-"Mirasvit Extensions","Mirasvit Extensions"
-Missed,Missed
-Module,Module
-"More Details","More Details"
-"Not Installed","Not Installed"
-Pending,Pending
-Remove,Remove
-Running,Running
-Scheduled,Scheduled
-"Server gmt time","Server gmt time"
-Status,Status
-Success,Success
-Test,Test
-"The record has been removed.","The record has been removed."
+"A total of %1 record(s) have been deleted.","Общо %1 запис(и) бяха изтрити."
+"Additional CSS Styles","Допълнителни CSS стилове"
+"All tests have been passed","Всички тестове са преминати успешно"
+"Are you sure you want to delete selected items?","Сигурен ли сте, че искате да изтриете избраните елементи?"
+"Can't remove folder %s","Не може да се премахне папката %s"
+"Check changes","Провери промените"
+Code,Код
+Created,Създаден
+Cron,Крон
+"Cron Jobs","Задачи по Cron"
+"Cron for Magento is not running. To setup a cron job, follow the link %1","Cron за Magento не работи. За да настроите cron задача, последвайте линка %1"
+"Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them.","Cron задачите [' . . '] не се изпълняват. Моля, проверете таблицата ' . . ' за блокирани задачи и ги премахнете."
+"Cron setup","Настройка на Cron"
+Delete,Изтрий
+"Delete items","Изтриване на елементи"
+Developer,Разработчик
+"Disallowed file type.","Недопустим тип файл."
+"Enable Mirasvit Menu","Активиране на менюто на Mirasvit"
+Error,Грешка
+Executed,Изпълнено
+Finished,Завършено
+"How to fix","Как да се оправи"
+ID,Идентичност
+"Installed Extensions","Инсталирани разширения"
+"Last job","Последна работа"
+Messages,Съобщения
+"Mirasvit Extensions","Удължители „Мирасвит“"
+Missed,Пропуснато
+Module,Модул
+"More Details","Повече подробности"
+"Not Installed","Не е инсталирано"
+Pending,"В очакване"
+Remove,Премахване
+Running,Бягане
+Scheduled,Планирано
+"Server gmt time","Време по GMT на сървъра"
+Status,Статус
+Success,Успех
+Test,Тест
+"The record has been removed.","Записът е бил премахнат."

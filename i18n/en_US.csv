@@ -6,7 +6,7 @@
 "Check changes","Check changes"
 Code,Code
 Created,Created
-Cron,Cron
+Cron,Chron
 "Cron Jobs","Cron Jobs"
 "Cron for Magento is not running. To setup a cron job, follow the link %1","Cron for Magento is not running. To setup a cron job, follow the link %1"
 "Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them.","Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them."
@@ -20,7 +20,7 @@ Error,Error
 Executed,Executed
 Finished,Finished
 "How to fix","How to fix"
-ID,ID
+ID,Identity
 "Installed Extensions","Installed Extensions"
 "Last job","Last job"
 Messages,Messages
