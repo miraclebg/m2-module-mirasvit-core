@@ -1,17 +1,17 @@
-"Disallowed file type.","Disallowed file type."
+"Additional CSS Styles","Additional CSS Styles"
+"All tests have been passed","All tests have been passed"
 "Cron for Magento is not running. To setup a cron job, follow the link %1","Cron for Magento is not running. To setup a cron job, follow the link %1"
 "Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them.","Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them."
-"Validate Installation","Validate Installation"
-Module,Module
+Developer,Developer
+"Disallowed file type.","Disallowed file type."
+"Enable Mirasvit Menu","Enable Mirasvit Menu"
+"Enable preprocessed CSS","Enable preprocessed CSS"
+"How to fix","How to fix"
+"Include Font Awesome","Include Font Awesome"
 "Installed Version","Installed Version"
 "Latest Version","Latest Version"
-"All tests have been passed","All tests have been passed"
+"Mirasvit Extensions","Mirasvit Extensions"
+Module,Module
 Status,Status
 Test,Test
-"How to fix","How to fix"
-"Mirasvit Extensions","Mirasvit Extensions"
-Developer,Developer
-"Enable Mirasvit Menu","Enable Mirasvit Menu"
-"Include Font Awesome","Include Font Awesome"
-"Additional CSS Styles","Additional CSS Styles"
-"Enable preprocessed CSS","Enable preprocessed CSS"
+"Validate Installation","Validate Installation"
