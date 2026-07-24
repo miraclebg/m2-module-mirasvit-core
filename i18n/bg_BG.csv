@@ -1,0 +1,40 @@
+"A total of %1 record(s) have been deleted.","A total of %1 record(s) have been deleted."
+"Additional CSS Styles","Additional CSS Styles"
+"All tests have been passed","All tests have been passed"
+"Are you sure you want to delete selected items?","Are you sure you want to delete selected items?"
+"Can't remove folder %s","Can't remove folder %s"
+"Check changes","Check changes"
+Code,Code
+Created,Created
+Cron,Cron
+"Cron Jobs","Cron Jobs"
+"Cron for Magento is not running. To setup a cron job, follow the link %1","Cron for Magento is not running. To setup a cron job, follow the link %1"
+"Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them.","Cron jobs [' . . '] are not running. Please check the table ' . . ' for frozen jobs and remove them."
+"Cron setup","Cron setup"
+Delete,Delete
+"Delete items","Delete items"
+Developer,Developer
+"Disallowed file type.","Disallowed file type."
+"Enable Mirasvit Menu","Enable Mirasvit Menu"
+Error,Error
+Executed,Executed
+Finished,Finished
+"How to fix","How to fix"
+ID,ID
+"Installed Extensions","Installed Extensions"
+"Last job","Last job"
+Messages,Messages
+"Mirasvit Extensions","Mirasvit Extensions"
+Missed,Missed
+Module,Module
+"More Details","More Details"
+"Not Installed","Not Installed"
+Pending,Pending
+Remove,Remove
+Running,Running
+Scheduled,Scheduled
+"Server gmt time","Server gmt time"
+Status,Status
+Success,Success
+Test,Test
+"The record has been removed.","The record has been removed."
