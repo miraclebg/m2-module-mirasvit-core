@@ -41,11 +41,11 @@ class SecureOutputService
         $value = str_ireplace('javascript:', '', $value);
 
         // remove js event attributes
-        while (preg_match('/<[^>]*[\s\/](on\w*\s*=\s*[\'"]?[^\s>]*)[^>]*>/is', $value)) {
+        while (preg_match('/<[^>]*[\s\/](on\w*\s*=\s*[\'"]?[^\s>]*)[^>]*>/is', (string) $value)) {
             $value = preg_replace_callback(
                 '/<[^>]*[\s\/](on\w*\s*=\s*[\'"]?[^\s>]*)[^>]*>/is',
                 [SecureOutputService::class, 'replaceEventAttrCallback'],
-                $value
+                (string) $value
             );
         }
 

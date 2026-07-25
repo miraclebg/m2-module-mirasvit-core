@@ -358,7 +358,7 @@ class License
 
         if ($flag->getFlagData()) {
             try {
-                $data = json_decode(base64_decode($flag->getFlagData()), true);
+                $data = json_decode(base64_decode((string) $flag->getFlagData()), true);
 
                 if (is_array($data)) {
                     return $data;

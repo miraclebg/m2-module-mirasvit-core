@@ -277,7 +277,7 @@ class CronService implements CronServiceInterface
                 $group,
                 function ($params) use ($moduleNamespace) {
                     return isset($params['instance'])
-                        ? strpos($params['instance'], $moduleNamespace) !== false
+                        ? strpos((string) $params['instance'], $moduleNamespace) !== false
                         : false;
                 }
             );

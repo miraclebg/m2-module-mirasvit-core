@@ -44,7 +44,7 @@ abstract class AbstractValidator implements ValidatorInterface
     public function validate()
     {
         foreach (get_class_methods($this) as $method) {
-            $this->currentTest = ucfirst(preg_replace('/\B([A-Z])/', ' $1', $method));
+            $this->currentTest = ucfirst((string) preg_replace('/\B([A-Z])/', ' $1', $method));
 
             if (substr($method, 0, strlen(self::TEST_METHOD_KEY)) === self::TEST_METHOD_KEY) {
                 try {

@@ -98,7 +98,7 @@ class I18nFrontCollectPhrasesCommand extends Command
         $withContext = false;
         $modulePath = $input->getArgument(self::INPUT_KEY_MODULE_PATH);
         $rootPath = $this->directoryList->getRoot();
-        $directory = $rootPath . '/' . trim($modulePath, '/') . '/';
+        $directory = $rootPath . '/' . trim((string) $modulePath, '/') . '/';
 
         if (!is_dir($directory)) {
             throw new \UnexpectedValueException('Wrong module path - ' . $directory);
@@ -113,7 +113,7 @@ class I18nFrontCollectPhrasesCommand extends Command
 
         $options = $optionResolver->getOptions();
         foreach (array_keys($options) as $k) { // exclude backend files
-            $options[$k]['fileMask'] = '/^(?:(?!\b[Aa]dminhtml\b).)*' . ltrim($options[$k]['fileMask'], '/');
+            $options[$k]['fileMask'] = '/^(?:(?!\b[Aa]dminhtml\b).)*' . ltrim((string) $options[$k]['fileMask'], '/');
         }
 
         $phraseList = $this->parser->parse($options);

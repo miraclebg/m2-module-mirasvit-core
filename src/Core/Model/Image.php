@@ -165,7 +165,7 @@ class Image
         $this->imageFactory   = $imageFactory;
         $this->mediaDirectory = $filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         $this->baseMediaPath  = rtrim($this->filesystem->getDirectoryRead(DirectoryList::MEDIA)->getAbsolutePath(), '/');
-        $this->baseMediaUrl   = rtrim($storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/');
+        $this->baseMediaUrl   = rtrim((string) $storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/');
         $this->storeManager   = $storeManager;
         $this->assetRepo      = $assetRepo;
     }

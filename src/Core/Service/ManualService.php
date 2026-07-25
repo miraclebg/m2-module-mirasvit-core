@@ -99,9 +99,9 @@ class ManualService implements ManualServiceInterface
                     $manualLink['position'] = (isset($item['position']) && $item['position'])
                         ? $item['position']
                         : self::TOP_POSITION;
-                    $manualLink['url'] = (strpos($manualLink['url'], 'http://') === false
-                        && strpos($manualLink['url'], 'https://') === false)
-                        ? self::DOCS_URL . ltrim($manualLink['url'], '/')
+                    $manualLink['url'] = (strpos((string) $manualLink['url'], 'http://') === false
+                        && strpos((string) $manualLink['url'], 'https://') === false)
+                        ? self::DOCS_URL . ltrim((string) $manualLink['url'], '/')
                         : $manualLink['url'];
                     break;
                 }
@@ -165,7 +165,7 @@ class ManualService implements ManualServiceInterface
             }, ARRAY_FILTER_USE_BOTH);
         } else {
             $moduleListData = array_filter($moduleList, function ($el) {
-                return strpos($el['name'], 'Mirasvit_') === 0;
+                return strpos((string) $el['name'], 'Mirasvit_') === 0;
             });
         }
 

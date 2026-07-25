@@ -57,7 +57,7 @@ class Index extends Action
             foreach ($package->getModuleList() as $moduleName) {
                 $license = $this->licenseFactory->create();
 
-                [, $name] = explode('_', $moduleName);
+                [, $name] = explode('_', (string) $moduleName);
                 $license->load('\\' . $name);
 
                 $license->clear();

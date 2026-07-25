@@ -126,7 +126,7 @@ class BuilderPlugin
 
                     $areaFrontName = $this->urlManager->getAreaFrontName();
 
-                    if ($this->config->isCustomAdminUrl() || (strpos($action, $areaFrontName) === 0 && strpos($action, 'sitemap') === false && strpos($action, 'system_config') === false)) {
+                    if ($this->config->isCustomAdminUrl() || (strpos($action, (string) $areaFrontName) === 0 && strpos($action, 'sitemap') === false && strpos($action, 'system_config') === false)) {
                         $action = str_replace($areaFrontName . '/', '', $action);
                     }
 

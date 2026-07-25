@@ -70,7 +70,7 @@ class PackageListField extends Field
         }
 
         usort($packages, function ($a, $b) {
-            return strcmp($a->getLabel(), $b->getLabel());
+            return strcmp((string) $a->getLabel(), (string) $b->getLabel());
         });
 
         usort($packages, function ($a, $b) {

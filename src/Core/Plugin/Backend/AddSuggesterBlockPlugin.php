@@ -62,7 +62,7 @@ class AddSuggesterBlockPlugin
             return $result;
         }
 
-        [$moduleName] = explode('::', $sectionData['resource']);
+        [$moduleName] = explode('::', (string) $sectionData['resource']);
 
         if (!$moduleName) {
             return $result;

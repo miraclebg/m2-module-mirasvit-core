@@ -222,7 +222,7 @@ class Date
 
     public function setTime($time)
     {
-        $parts = explode(":", $time);
+        $parts = explode(":", (string) $time);
         $this->date->setTime($parts[0], $parts[1]);
         return $this;
     }

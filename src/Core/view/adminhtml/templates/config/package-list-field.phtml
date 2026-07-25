@@ -13,7 +13,7 @@ $inRequirementsPool = [];
 $nonce              = CspService::getNonce();
 
 foreach ($packages as $package) {
-    if (strpos($package->getPackage(), 'sample-data') !== false) {
+    if (strpos((string) $package->getPackage(), 'sample-data') !== false) {
         continue;
     }
 

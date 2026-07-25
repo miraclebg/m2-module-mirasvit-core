@@ -8,5 +8,5 @@ $css   = $block->getCustomCss();
 $nonce = CspService::getNonce();
 ?>
 <?php if ($css): ?>
-    <style<?php if ($nonce): ?> nonce="<?= $block->escapeHtml($nonce) ?>"<?php endif; ?>><?= /* @noEscape */ strip_tags($css); ?></style>
+    <style<?php if ($nonce): ?> nonce="<?= $block->escapeHtml($nonce) ?>"<?php endif; ?>><?= /* @noEscape */ strip_tags((string) $css); ?></style>
 <?php endif; ?>

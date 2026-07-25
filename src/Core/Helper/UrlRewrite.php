@@ -236,7 +236,7 @@ class UrlRewrite extends AbstractHelper implements UrlRewriteHelperInterface
             $path = str_replace("[$key]", $value, $path);
         }
 
-        $path = trim($path, '/');
+        $path = trim((string) $path, '/');
         $path = $this->getUniquePath($module, $type, $path, $objectId, $storeId);
 
         $collection = $this->urlRewriteCollectionFactory->create()
@@ -460,7 +460,7 @@ class UrlRewrite extends AbstractHelper implements UrlRewriteHelperInterface
             $action      = $this->configB[$module . '_' . $type]['ACTION'];
             $params      = $this->configB[$module . '_' . $type]['PARAMS'];
             $result      = new DataObject();
-            $actionParts = explode('_', $action);
+            $actionParts = explode('_', (string) $action);
 
             $result->addData([
                 'route_name'      => $actionParts[0],

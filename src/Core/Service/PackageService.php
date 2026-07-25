@@ -58,7 +58,7 @@ class PackageService
         $packageList = [];
 
         foreach ($this->fullModuleList->getAll() as $moduleData) {
-            if (substr($moduleData['name'], 0, strlen('Mirasvit_')) !== 'Mirasvit_') {
+            if (substr((string) $moduleData['name'], 0, strlen('Mirasvit_')) !== 'Mirasvit_') {
                 continue;
             }
 

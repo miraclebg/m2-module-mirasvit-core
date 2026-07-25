@@ -529,7 +529,7 @@ class YamlService
     {
         $result = [];
         foreach ($words as $i) {
-            $result = array_merge($result, [ucfirst($i), strtoupper($i), strtolower($i)]);
+            $result = array_merge($result, [ucfirst((string) $i), strtoupper((string) $i), strtolower((string) $i)]);
         }
         return $result;
     }
@@ -746,7 +746,7 @@ class YamlService
 
         if ($first_character == '[' && $last_character == ']') {
             // Take out strings sequences and mappings
-            $innerValue = trim(substr($value, 1, -1));
+            $innerValue = trim(substr((string) $value, 1, -1));
             if ($innerValue === '') {
                 return [];
             }
@@ -759,8 +759,8 @@ class YamlService
             return $value;
         }
 
-        if (strpos($value, ': ') !== false && $first_character != '{') {
-            $array = explode(': ', $value);
+        if (strpos((string) $value, ': ') !== false && $first_character != '{') {
+            $array = explode(': ', (string) $value);
             $key = trim($array[0]);
             array_shift($array);
             $value = trim(implode(': ', $array));
@@ -769,7 +769,7 @@ class YamlService
         }
 
         if ($first_character == '{' && $last_character == '}') {
-            $innerValue = trim(substr($value, 1, -1));
+            $innerValue = trim(substr((string) $value, 1, -1));
             if ($innerValue === '') {
                 return [];
             }
@@ -844,17 +844,17 @@ class YamlService
 
         // Check for empty strings
         $regex = '/("")|(\'\')/';
-        if (preg_match_all($regex, $inline, $strings)) {
+        if (preg_match_all($regex, (string) $inline, $strings)) {
             $saved_empties = $strings[0];
-            $inline = preg_replace($regex, 'YAMLEmpty', $inline);
+            $inline = preg_replace($regex, 'YAMLEmpty', (string) $inline);
         }
         unset($regex);
 
         // Check for strings
         $regex = '/(?:(")|(?:\'))((?(1)[^"]+|[^\']+))(?(1)"|\')/';
-        if (preg_match_all($regex, $inline, $strings)) {
+        if (preg_match_all($regex, (string) $inline, $strings)) {
             $saved_strings = $strings[0];
-            $inline = preg_replace($regex, 'YAMLString', $inline);
+            $inline = preg_replace($regex, 'YAMLString', (string) $inline);
         }
         unset($regex);
 
@@ -863,23 +863,23 @@ class YamlService
         $i = 0;
         do {
             // Check for sequences
-            while (preg_match('/\[([^{}\[\]]+)\]/U', $inline, $matchseqs)) {
+            while (preg_match('/\[([^{}\[\]]+)\]/U', (string) $inline, $matchseqs)) {
                 $seqs[] = $matchseqs[0];
-                $inline = preg_replace('/\[([^{}\[\]]+)\]/U', ('YAMLSeq' . (count($seqs) - 1) . 's'), $inline, 1);
+                $inline = preg_replace('/\[([^{}\[\]]+)\]/U', ('YAMLSeq' . (count($seqs) - 1) . 's'), (string) $inline, 1);
             }
 
             // Check for mappings
-            while (preg_match('/{([^\[\]{}]+)}/U', $inline, $matchmaps)) {
+            while (preg_match('/{([^\[\]{}]+)}/U', (string) $inline, $matchmaps)) {
                 $maps[] = $matchmaps[0];
-                $inline = preg_replace('/{([^\[\]{}]+)}/U', ('YAMLMap' . (count($maps) - 1) . 's'), $inline, 1);
+                $inline = preg_replace('/{([^\[\]{}]+)}/U', ('YAMLMap' . (count($maps) - 1) . 's'), (string) $inline, 1);
             }
 
             if ($i++ >= 10) {
                 break;
             }
-        } while (strpos($inline, '[') !== false || strpos($inline, '{') !== false);
+        } while (strpos((string) $inline, '[') !== false || strpos((string) $inline, '{') !== false);
 
-        $explode = explode(',', $inline);
+        $explode = explode(',', (string) $inline);
         $explode = array_map('trim', $explode);
         $stringi = 0;
         $i = 0;
@@ -888,7 +888,7 @@ class YamlService
             // Re-add the sequences
             if (!empty($seqs)) {
                 foreach ($explode as $key => $value) {
-                    if (strpos($value, 'YAMLSeq') !== false) {
+                    if (strpos((string) $value, 'YAMLSeq') !== false) {
                         foreach ($seqs as $seqk => $seq) {
                             $explode[$key] = str_replace(('YAMLSeq' . $seqk . 's'), $seq, $value);
                             $value = $explode[$key];
@@ -900,7 +900,7 @@ class YamlService
             // Re-add the mappings
             if (!empty($maps)) {
                 foreach ($explode as $key => $value) {
-                    if (strpos($value, 'YAMLMap') !== false) {
+                    if (strpos((string) $value, 'YAMLMap') !== false) {
                         foreach ($maps as $mapk => $map) {
                             $explode[$key] = str_replace(('YAMLMap' . $mapk . 's'), $map, $value);
                             $value = $explode[$key];
@@ -912,8 +912,8 @@ class YamlService
             // Re-add the strings
             if (!empty($saved_strings)) {
                 foreach ($explode as $key => $value) {
-                    while (strpos($value, 'YAMLString') !== false) {
-                        $explode[$key] = preg_replace('/YAMLString/', $saved_strings[$stringi], $value, 1);
+                    while (strpos((string) $value, 'YAMLString') !== false) {
+                        $explode[$key] = preg_replace('/YAMLString/', $saved_strings[$stringi], (string) $value, 1);
                         unset($saved_strings[$stringi]);
                         ++$stringi;
                         $value = $explode[$key];
@@ -924,8 +924,8 @@ class YamlService
             // Re-add the empties
             if (!empty($saved_empties)) {
                 foreach ($explode as $key => $value) {
-                    while (strpos($value, 'YAMLEmpty') !== false) {
-                        $explode[$key] = preg_replace('/YAMLEmpty/', '', $value, 1);
+                    while (strpos((string) $value, 'YAMLEmpty') !== false) {
+                        $explode[$key] = preg_replace('/YAMLEmpty/', '', (string) $value, 1);
                         $value = $explode[$key];
                     }
                 }
@@ -933,19 +933,19 @@ class YamlService
 
             $finished = true;
             foreach ($explode as $key => $value) {
-                if (strpos($value, 'YAMLSeq') !== false) {
+                if (strpos((string) $value, 'YAMLSeq') !== false) {
                     $finished = false;
                     break;
                 }
-                if (strpos($value, 'YAMLMap') !== false) {
+                if (strpos((string) $value, 'YAMLMap') !== false) {
                     $finished = false;
                     break;
                 }
-                if (strpos($value, 'YAMLString') !== false) {
+                if (strpos((string) $value, 'YAMLString') !== false) {
                     $finished = false;
                     break;
                 }
-                if (strpos($value, 'YAMLEmpty') !== false) {
+                if (strpos((string) $value, 'YAMLEmpty') !== false) {
                     $finished = false;
                     break;
                 }
@@ -1171,10 +1171,10 @@ class YamlService
             return $literalBlock . $line;
         }
         if (strlen($line) == 0) {
-            return rtrim($literalBlock, ' ') . "\n";
+            return rtrim((string) $literalBlock, ' ') . "\n";
         }
         if ($line == "\n" && $literalBlockStyle == '>') {
-            return rtrim($literalBlock, " \t") . "\n";
+            return rtrim((string) $literalBlock, " \t") . "\n";
         }
         if ($line != "\n") {
             $line = trim($line, "\r\n ") . " ";
@@ -1193,8 +1193,8 @@ class YamlService
         foreach ($lineArray as $k => $_) {
             if (is_array($_)) {
                 $lineArray[$k] = $this->revertLiteralPlaceHolder($_, $literalBlock);
-            } elseif (substr($_, -1 * strlen($this->LiteralPlaceHolder)) == $this->LiteralPlaceHolder) {
-                $lineArray[$k] = rtrim($literalBlock, " \r\n");
+            } elseif (substr((string) $_, -1 * strlen($this->LiteralPlaceHolder)) == $this->LiteralPlaceHolder) {
+                $lineArray[$k] = rtrim((string) $literalBlock, " \r\n");
             }
         }
 
@@ -1524,10 +1524,10 @@ class YamlService
     private function addGroup($line, $group)
     {
         if ($group[0] == '&') {
-            $this->_containsGroupAnchor = substr($group, 1);
+            $this->_containsGroupAnchor = substr((string) $group, 1);
         }
         if ($group[0] == '*') {
-            $this->_containsGroupAlias = substr($group, 1);
+            $this->_containsGroupAlias = substr((string) $group, 1);
         }
     }
 
