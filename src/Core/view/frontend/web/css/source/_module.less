@@ -1,0 +1,4 @@
+// Intentionally minimal — must not be a 0-byte file. Magento 2.4.9 asset
+// File::getContent() treats an empty read as a failure ("Unable to get content
+// after N attempts"), which aborts styles-l/styles-m/styles LESS compilation for
+// the entire theme during setup:static-content:deploy.
