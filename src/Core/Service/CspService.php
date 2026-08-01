@@ -36,11 +36,19 @@ class CspService
         return null;
     }
 
+    /**
+     * The request's CSP nonce, or null when the platform has no CSP support.
+     *
+     * Resolved with get(), never create(): CspNonceProvider memoises one nonce per instance and
+     * registers it with the DynamicCollector, so a fresh instance mints a fresh nonce and appends
+     * another 'nonce-...' source to the script-src header. Every caller must share one instance,
+     * or the header grows by one nonce per inline script rendered.
+     */
     public static function getNonce(): ?string
     {
         if (class_exists('Magento\Csp\Helper\CspNonceProvider')) {
             return self::getObjectManager()
-                ->create(\Magento\Csp\Helper\CspNonceProvider::class)->generateNonce();
+                ->get(\Magento\Csp\Helper\CspNonceProvider::class)->generateNonce();
         }
         return null;
     }
